@@ -1,5 +1,5 @@
 # Acetabular Segmentation Post-Processing
-This repository presents an automated pipeline that performs hip bone segmentation from input CT images using [TotalSegmentator](https://github.com/wasserth/TotalSegmentator?tab=readme-ov-file), followed by refinement of the hip bone mask within the acetabulum.
+This repository presents an automated pipeline that segments the left and right hip bones on CT using the [TotalSegmentator](https://github.com/wasserth/TotalSegmentator) v2 model (package version `2.12.0`) and refines each mask within the acetabular region. The method and its validation are described in our [medRxiv preprint](https://www.medrxiv.org/content/10.64898/2026.12.08.26369611v1).
 
 ## Repository contents
 - `AcetabularMaskCleanup.py`: command-line script to run the full pipeline.
@@ -35,7 +35,7 @@ python AcetabularMaskCleanup.py <input_image> <out_dir>
 ```
 
 The script writes the following files to <out_dir>:
-- hip_left.nii.gz — TotalSegmentator output (single-label mask; value = 77)
-- hip_right.nii.gz — TotalSegmentator output (single-label mask; value = 78)
-- hip_left_cleaned.nii.gz — refined hip mask (binary)
-- hip_right_cleaned.nii.gz — refined hip mask (binary)
+- hip_left.nii.gz — TotalSegmentator output
+- hip_right.nii.gz — TotalSegmentator output 
+- hip_left_cleaned.nii.gz — refined hip mask 
+- hip_right_cleaned.nii.gz — refined hip mask 
